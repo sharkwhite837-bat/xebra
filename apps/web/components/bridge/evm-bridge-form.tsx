@@ -1,7 +1,6 @@
 "use client";
 
 import type { CircleHealth } from "@xebra/cctp-client";
-import { friendlyAmountError } from "../../lib/amount-error";
 import type { BurnRecipient } from "@xebra/cctp-evm";
 import {
   CLAIM_ONLY_DOMAINS,
@@ -30,6 +29,7 @@ import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { bytesToHex } from "viem";
 import { takeCarriedAddress } from "../../lib/address-family";
+import { friendlyAmountError } from "../../lib/amount-error";
 import { type DeliveryView, getDelivery, getRouteHealth } from "../../lib/circle-status";
 import { env } from "../../lib/env";
 import {

@@ -1,7 +1,6 @@
 "use client";
 
 import { rpc } from "@stellar/stellar-sdk";
-import { friendlyAmountError } from "../../lib/amount-error";
 import type { CircleHealth } from "@xebra/cctp-client";
 import {
   type DeepLink,
@@ -22,6 +21,7 @@ import {
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { takeCarriedAddress } from "../../lib/address-family";
+import { friendlyAmountError } from "../../lib/amount-error";
 import {
   type BridgeChainConfig,
   type BridgeQuote,
