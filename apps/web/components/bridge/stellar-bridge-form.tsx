@@ -94,6 +94,7 @@ import { Notice } from "../ui/notice";
 import { StripeRule } from "../ui/stripe-rule";
 import { useWallets } from "../wallet/wallet-provider";
 import { ChainPicker, PickerLabel } from "./chain-picker";
+import { CHECK_PENDING, CHECK_STEP } from "./progress-words";
 import { CopyButton } from "./receipt";
 import { SuiNameStatus, SuiRecipientPanel, UseMyWallet } from "./recipient-panels";
 import { RouteTrack } from "./route-track";
@@ -1596,7 +1597,7 @@ export function StellarBridgeForm({
         }),
       );
       // Soroban `PENDING` only guarantees queueing. Wait for Horizon ledger confirmation before
-      // handing the hash to Circle so an on-chain `FAILED` tx never sits at "Waiting for Circle".
+      // handing the hash to Circle so an on-chain `FAILED` tx never sits at "Waiting for the check to finish".
       setStep("Waiting for Stellar to confirm");
       let waitOutcome: StellarWaitOutcome = "confirmed";
       try {
@@ -1750,12 +1751,12 @@ export function StellarBridgeForm({
                   ? (sentRelayed ? SUI_RELAYED_RECEIPT : CLAIM_ONLY_RECEIPT).intro
                   : `Circle moves it to ${stellarDestination(sentTo).name}. Nothing for you to do.`
               }
-              steps={["You approve", "Leaves Stellar", "Circle confirms", "They get it"]}
+              steps={["You approve", "Leaves Stellar", CHECK_STEP, "They get it"]}
               done={delivery?.status === "known" && delivery.state === "forwarding" ? 3 : 2}
               nowLine={
                 delivery?.status === "known" && delivery.state === "forwarding"
                   ? `Circle is delivering to ${stellarDestination(sentTo).name}`
-                  : "Waiting for Circle to confirm"
+                  : CHECK_PENDING
               }
               stuck={
                 <>
@@ -1775,7 +1776,7 @@ export function StellarBridgeForm({
                   <p>
                     {delivery?.status === "known" && delivery.state === "forwarding"
                       ? `Circle is delivering to ${stellarDestination(sentTo).name}.`
-                      : "Waiting for Circle to attest the transfer."}
+                      : `${CHECK_PENDING}.`}
                   </p>
                   <p className="mt-1.5">
                     You can track or complete the transfer on the{" "}
@@ -1811,7 +1812,7 @@ export function StellarBridgeForm({
         ) : burnReceipt?.kind === "waiting-stellar" ? (
           <MovingScreen
             lede="Stellar is confirming your payment."
-            steps={["You approve", "Leaves Stellar", "Circle confirms", "They get it"]}
+            steps={["You approve", "Leaves Stellar", CHECK_STEP, "They get it"]}
             done={1}
             nowLine={burnReceipt.statusText}
             stuck={
